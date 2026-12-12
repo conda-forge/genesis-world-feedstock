@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: genesis-world
-  version: "1.5.0"
+  version: "1.5.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/Genesis-Embodied-AI/genesis-world/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 3841578d4790c6f1f33108ef2fbf09dbda260962c54cdb03c1d2c8f68be2c981
+  sha256: 10c9a558ead7c939248645536f48f872bb8793e82ce7efb6ad5503ef530e82ec
   patches:
     # Remove once the optional gs-madrona batch renderer is packaged for
     # conda-forge.
@@ -62,7 +62,7 @@ requirements:
     - pysplashsurf >=0.14,<0.15
     - pytorch >=2.8
     - python-tetgen
-    - quadrants ==1.4.0
+    - quadrants ==1.5.0
     - rtree
     - scikit-image
     - trimesh >=5.0.0
