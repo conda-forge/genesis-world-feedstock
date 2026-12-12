@@ -62,7 +62,7 @@ requirements:
     - pysplashsurf >=0.14,<0.15
     - pytorch >=2.8
     - python-tetgen
-    - quadrants ==1.4.0
+    - quadrants ==1.5.0
     - rtree
     - scikit-image
     - trimesh >=5.0.0
