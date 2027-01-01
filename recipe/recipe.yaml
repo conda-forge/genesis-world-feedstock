@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: genesis-world
-  version: "1.6.0"
+  version: "1.8.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/Genesis-Embodied-AI/genesis-world/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 83226f7923b243db3a9c4fc7c3912fd55d44d415110cb8a07cb780e1652b0e4a
+  sha256: d01e4cbaa741a6f08a244313a6243769629445f8846651062e006ce10108a464
   patches:
     # Remove once the optional gs-madrona batch renderer is packaged for
     # conda-forge.
