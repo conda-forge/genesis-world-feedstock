@@ -15,8 +15,9 @@ source:
     # Remove once the optional gs-madrona batch renderer is packaged for
     # conda-forge.
     - patches/0001-relax-conda-runtime-metadata.patch
-    # Remove once the restricted IsaacGym helper is no longer shipped or is
-    # made optional upstream without importing it at module load time.
+    # Drops the NVIDIA-restricted IsaacGym helper (terrain.py imports it
+    # lazily) and adds the MIT text for the code from pyrender and urdfpy.
+    # Remove once upstream stops shipping the helper and adds that text.
     - patches/0002-drop-restricted-isaacgym-helper.patch
 
 build:
@@ -43,7 +44,9 @@ requirements:
     - fast-simplification >=0.1.12
     - freetype-py
     - frozendict
+    - huggingface_hub >=1.0.0,<2
     - igl !=2.6.2
+    - manifold3d >=3.3.2
     - mujoco >=3.2.5
     - numba
     - numpy >=1.26.4
@@ -51,7 +54,6 @@ requirements:
     - pillow >11.0
     - psutil
     - py-cpuinfo
-    - py-opencv
     - pycollada
     - pydantic >=2.13.0
     - pygel3d >=0.8.0
@@ -62,7 +64,7 @@ requirements:
     - pysplashsurf >=0.14,<0.15
     - pytorch >=2.8
     - python-tetgen
-    - quadrants ==1.5.0
+    - quadrants ==1.6.0
     - rtree
     - scikit-image
     - trimesh >=5.0.0
@@ -93,7 +95,7 @@ tests:
 about:
   homepage: https://genesis-embodied-ai.github.io/
   summary: Universal and generative physics engine for robotics and embodied AI
-  license: Apache-2.0 AND MIT AND OFL-1.1
+  license: Apache-2.0 AND MIT AND Ubuntu-font-1.0
   license_file:
     - LICENSE
     - LICENSE-vendored-pyrender-urdfpy
